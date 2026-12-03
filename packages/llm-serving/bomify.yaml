@@ -8,10 +8,10 @@ sources:
     options:
       chart: vllm-stack
       repo: https://vllm-project.github.io/production-stack
-      version: 0.1.13
+      version: 0.1.14
       values:
         - values.yaml
 components:
   - type: machine-learning-model
     name: SmolLM2-135M
-    purl: pkg:huggingface/HuggingFaceTB/SmolLM2-135M@4e53f736cbb20a9a0f56b4c4bf378d9f306ff915
+    purl: pkg:huggingface/HuggingFaceTB/SmolLM2-135M@93efa2f097d58c2a74874c7e644dbc9b0cee75a2

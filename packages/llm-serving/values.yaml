@@ -5,7 +5,7 @@ servingEngineSpec:
   modelSpec:
     - name: smollm2
       repository: vllm/vllm-openai
-      tag: v0.33.0
+      tag: v0.34.0
       modelURL: HuggingFaceTB/SmolLM2-135M
       replicaCount: 1
       requestCPU: 2
@@ -13,4 +13,4 @@ servingEngineSpec:
       requestGPU: 1
 routerSpec:
   repository: lmcache/lmstack-router
-  tag: v0.1.13
+  tag: v0.1.14
