@@ -1,0 +1,25 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "customManagers:githubActionsVersions",
+    "github>platform-tooling/bomify//renovate/bomify#3be871b1d65de942aebc281ea098961a1dc48d84(packages/llm-serving/bomify.yaml, packages/llm-serving/llm-serving.cdx.json, packages/llm-serving/values*.yaml)",
+    "github>platform-tooling/bomify//renovate/bomify#3be871b1d65de942aebc281ea098961a1dc48d84(packages/gitlab/bomify.yaml, packages/gitlab/gitlab.cdx.json, packages/gitlab/values*.yaml)"
+  ],
+  "customManagers": [
+    {
+      "description": "Images vLLM's chart takes as a repository and tag outside an image: key",
+      "customType": "regex",
+      "managerFilePatterns": ["/^packages/llm-serving/values\\.yaml$/"],
+      "matchStrings": ["repository: (?<depName>\\S+)\\n\\s+tag: (?<currentValue>\\S+)"],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Move bomify's images together",
+      "matchPackageNames": ["ghcr.io/platform-tooling/bomify", "ghcr.io/platform-tooling/bomify/renovate"],
+      "groupName": "bomify"
+    }
+  ]
+}

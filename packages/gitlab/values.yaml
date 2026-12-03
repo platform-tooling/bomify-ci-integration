@@ -1,0 +1,31 @@
+# What the chart needs to render. Since chart 10, PostgreSQL, Redis, and
+# object storage are external; these name placeholders, which rendering
+# only needs to exist, not to reach.
+global:
+  hosts:
+    domain: gitlab.example.com
+  ingress:
+    configureCertmanager: false
+  psql:
+    host: postgresql.example.com
+    password:
+      secret: gitlab-postgresql-password
+      key: password
+  redis:
+    host: redis.example.com
+    auth:
+      secret: gitlab-redis-password
+      key: password
+  appConfig:
+    object_store:
+      enabled: true
+      connection:
+        secret: gitlab-object-storage
+        key: connection
+installCertmanager: false
+certmanager-issuer:
+  email: admin@example.com
+registry:
+  storage:
+    secret: gitlab-registry-storage
+    key: config

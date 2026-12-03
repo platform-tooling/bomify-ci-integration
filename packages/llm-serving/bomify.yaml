@@ -1,0 +1,17 @@
+# vLLM's production stack: its chart, the engine and router images the
+# chart renders, and the model it serves.
+name: llm-serving
+version: 1.0.0
+sources:
+  - name: stack
+    medium: helm
+    options:
+      chart: vllm-stack
+      repo: https://vllm-project.github.io/production-stack
+      version: 0.1.13
+      values:
+        - values.yaml
+components:
+  - type: machine-learning-model
+    name: SmolLM2-135M
+    purl: pkg:huggingface/HuggingFaceTB/SmolLM2-135M@4e53f736cbb20a9a0f56b4c4bf378d9f306ff915

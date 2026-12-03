@@ -1,0 +1,267 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:generic/gitlab@1.0.0",
+      "type": "application",
+      "name": "gitlab",
+      "version": "1.0.0",
+      "purl": "pkg:generic/gitlab@1.0.0"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:helm/gitlab@10.5.11?repository_url=https:%2F%2Fcharts.gitlab.io",
+      "type": "application",
+      "name": "gitlab",
+      "version": "10.5.11",
+      "purl": "pkg:helm/gitlab@10.5.11?repository_url=https:%2F%2Fcharts.gitlab.io",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/certificates@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fcertificates",
+      "type": "container",
+      "name": "certificates",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/certificates@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fcertificates",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gateway@v1.9.3?repository_url=index.docker.io%2Fenvoyproxy%2Fgateway",
+      "type": "container",
+      "name": "gateway",
+      "version": "v1.9.3",
+      "purl": "pkg:oci/gateway@v1.9.3?repository_url=index.docker.io%2Fenvoyproxy%2Fgateway",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitaly@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitaly",
+      "type": "container",
+      "name": "gitaly",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/gitaly@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitaly",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-base@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-base",
+      "type": "container",
+      "name": "gitlab-base",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/gitlab-base@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-base",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-container-registry@v4.42.0-gitlab?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-container-registry",
+      "type": "container",
+      "name": "gitlab-container-registry",
+      "version": "v4.42.0-gitlab",
+      "purl": "pkg:oci/gitlab-container-registry@v4.42.0-gitlab?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-container-registry",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-exporter@17.0.2?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-exporter",
+      "type": "container",
+      "name": "gitlab-exporter",
+      "version": "17.0.2",
+      "purl": "pkg:oci/gitlab-exporter@17.0.2?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-exporter",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-kas@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-kas",
+      "type": "container",
+      "name": "gitlab-kas",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/gitlab-kas@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-kas",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-runner@alpine-v19.5.3?repository_url=registry.gitlab.com%2Fgitlab-org%2Fgitlab-runner",
+      "type": "container",
+      "name": "gitlab-runner",
+      "version": "alpine-v19.5.3",
+      "purl": "pkg:oci/gitlab-runner@alpine-v19.5.3?repository_url=registry.gitlab.com%2Fgitlab-org%2Fgitlab-runner",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-shell@v14.58.0?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-shell",
+      "type": "container",
+      "name": "gitlab-shell",
+      "version": "v14.58.0",
+      "purl": "pkg:oci/gitlab-shell@v14.58.0?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-shell",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-sidekiq-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-sidekiq-ee",
+      "type": "container",
+      "name": "gitlab-sidekiq-ee",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/gitlab-sidekiq-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-sidekiq-ee",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-toolbox-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-toolbox-ee",
+      "type": "container",
+      "name": "gitlab-toolbox-ee",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/gitlab-toolbox-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-toolbox-ee",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-webservice-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-webservice-ee",
+      "type": "container",
+      "name": "gitlab-webservice-ee",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/gitlab-webservice-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-webservice-ee",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/gitlab-workhorse-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-workhorse-ee",
+      "type": "container",
+      "name": "gitlab-workhorse-ee",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/gitlab-workhorse-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-workhorse-ee",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/kubectl@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fkubectl",
+      "type": "container",
+      "name": "kubectl",
+      "version": "v19.5.9",
+      "purl": "pkg:oci/kubectl@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fkubectl",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/prometheus-config-reloader@v0.94.0?repository_url=quay.io%2Fprometheus-operator%2Fprometheus-config-reloader",
+      "type": "container",
+      "name": "prometheus-config-reloader",
+      "version": "v0.94.0",
+      "purl": "pkg:oci/prometheus-config-reloader@v0.94.0?repository_url=quay.io%2Fprometheus-operator%2Fprometheus-config-reloader",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:oci/prometheus@v3.14.0?repository_url=quay.io%2Fprometheus%2Fprometheus",
+      "type": "container",
+      "name": "prometheus",
+      "version": "v3.14.0",
+      "purl": "pkg:oci/prometheus@v3.14.0?repository_url=quay.io%2Fprometheus%2Fprometheus",
+      "properties": [
+        {
+          "name": "land.bomify.compose.sources",
+          "value": "gitlab"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:generic/gitlab@1.0.0",
+      "dependsOn": [
+        "pkg:helm/gitlab@10.5.11?repository_url=https:%2F%2Fcharts.gitlab.io"
+      ]
+    },
+    {
+      "ref": "pkg:helm/gitlab@10.5.11?repository_url=https:%2F%2Fcharts.gitlab.io",
+      "dependsOn": [
+        "pkg:oci/certificates@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fcertificates",
+        "pkg:oci/gateway@v1.9.3?repository_url=index.docker.io%2Fenvoyproxy%2Fgateway",
+        "pkg:oci/gitaly@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitaly",
+        "pkg:oci/gitlab-base@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-base",
+        "pkg:oci/gitlab-container-registry@v4.42.0-gitlab?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-container-registry",
+        "pkg:oci/gitlab-exporter@17.0.2?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-exporter",
+        "pkg:oci/gitlab-kas@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-kas",
+        "pkg:oci/gitlab-runner@alpine-v19.5.3?repository_url=registry.gitlab.com%2Fgitlab-org%2Fgitlab-runner",
+        "pkg:oci/gitlab-shell@v14.58.0?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-shell",
+        "pkg:oci/gitlab-sidekiq-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-sidekiq-ee",
+        "pkg:oci/gitlab-toolbox-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-toolbox-ee",
+        "pkg:oci/gitlab-webservice-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-webservice-ee",
+        "pkg:oci/gitlab-workhorse-ee@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fgitlab-workhorse-ee",
+        "pkg:oci/kubectl@v19.5.9?repository_url=registry.gitlab.com%2Fgitlab-org%2Fbuild%2Fcng%2Fkubectl",
+        "pkg:oci/prometheus-config-reloader@v0.94.0?repository_url=quay.io%2Fprometheus-operator%2Fprometheus-config-reloader",
+        "pkg:oci/prometheus@v3.14.0?repository_url=quay.io%2Fprometheus%2Fprometheus"
+      ]
+    }
+  ]
+}

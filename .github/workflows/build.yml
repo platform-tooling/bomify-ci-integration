@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to build and push
+        type: choice
+        options:
+          - llm-serving
+          - gitlab
+
+permissions:
+  contents: read
+  packages: write # push the package, and each component beside it
+
+env:
+  # renovate: datasource=docker depName=ghcr.io/platform-tooling/bomify
+  BOMIFY_VERSION: 1.1.0
+  PACKAGE: ${{ inputs.package }}
+
+jobs:
+  build:
+    name: Build ${{ inputs.package }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      # A package's images and model run to tens of GB, which /mnt has room
+      # for and the root disk doesn't. Mounting a data directory hides the
+      # image's own, so copy its plugins in first.
+      - name: Prepare a data directory
+        run: |
+          sudo mkdir -p /mnt/bomify
+          sudo chown "$(id -u):$(id -g)" /mnt/bomify
+          cid=$(docker create "ghcr.io/platform-tooling/bomify:$BOMIFY_VERSION")
+          docker cp "$cid:/tmp/.bomify/." /mnt/bomify/
+          docker rm "$cid"
+          df -h / /mnt
+
+      - name: Build and push
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bomify() {
+            docker run --rm -i --user "$(id -u):$(id -g)" \
+              -v "$PWD:/work" -w /work -v /mnt/bomify:/tmp/.bomify \
+              "ghcr.io/platform-tooling/bomify:$BOMIFY_VERSION" "$@"
+          }
+          version=$(yq '.version' "packages/$PACKAGE/bomify.yaml")
+          ref="ghcr.io/${GITHUB_REPOSITORY,,}/$PACKAGE:$version"
+          echo "$GHCR_TOKEN" | bomify login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          bomify build "packages/$PACKAGE/$PACKAGE.cdx.json" --tag "$ref"
+          bomify push "$ref"
+          echo "Pushed \`$ref\`" >> "$GITHUB_STEP_SUMMARY"

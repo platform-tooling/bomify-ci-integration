@@ -1,0 +1,13 @@
+# GitLab's cloud-native chart and every image it renders.
+name: gitlab
+version: 1.0.0
+sources:
+  - name: gitlab
+    medium: helm
+    options:
+      chart: gitlab
+      repo: https://charts.gitlab.io
+      version: 10.5.11
+      kube-version: 1.33.0
+      values:
+        - values.yaml
