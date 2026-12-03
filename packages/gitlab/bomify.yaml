@@ -7,7 +7,7 @@ sources:
     options:
       chart: gitlab
       repo: https://charts.gitlab.io
-      version: 10.5.11
+      version: 10.6.3
       kube-version: 1.33.0
       values:
         - values.yaml
