@@ -3,8 +3,8 @@
   "extends": [
     "config:recommended",
     "customManagers:githubActionsVersions",
-    "github>platform-tooling/bomify//renovate/bomify#3be871b1d65de942aebc281ea098961a1dc48d84(packages/llm-serving/bomify.yaml, packages/llm-serving/llm-serving.cdx.json, packages/llm-serving/values*.yaml)",
-    "github>platform-tooling/bomify//renovate/bomify#3be871b1d65de942aebc281ea098961a1dc48d84(packages/gitlab/bomify.yaml, packages/gitlab/gitlab.cdx.json, packages/gitlab/values*.yaml)"
+    "github>platform-tooling/bomify//renovate/bomify#v1.2.0(packages/llm-serving/bomify.yaml, packages/llm-serving/llm-serving.cdx.json, packages/llm-serving/values*.yaml)",
+    "github>platform-tooling/bomify//renovate/bomify#v1.2.0(packages/gitlab/bomify.yaml, packages/gitlab/gitlab.cdx.json, packages/gitlab/values*.yaml)"
   ],
   "customManagers": [
     {
@@ -17,8 +17,8 @@
   ],
   "packageRules": [
     {
-      "description": "Move bomify's images together",
-      "matchPackageNames": ["ghcr.io/platform-tooling/bomify", "ghcr.io/platform-tooling/bomify/renovate"],
+      "description": "Move bomify's images and its Renovate preset together",
+      "matchPackageNames": ["ghcr.io/platform-tooling/bomify", "ghcr.io/platform-tooling/bomify/renovate", "platform-tooling/bomify"],
       "groupName": "bomify"
     }
   ]

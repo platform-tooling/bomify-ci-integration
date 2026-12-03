@@ -10,7 +10,7 @@ permissions:
 
 env:
   # renovate: datasource=docker depName=ghcr.io/platform-tooling/bomify/renovate
-  BOMIFY_VERSION: 1.1.0
+  BOMIFY_VERSION: 1.2.0
 
 jobs:
   renovate:

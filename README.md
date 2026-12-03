@@ -40,13 +40,8 @@ A chart bump is where the recomposed SBOM matters most. Moving GitLab's
 chart from 10.5.11 to 10.6.3 changes one line of `bomify.yaml`, and 16
 images in the SBOM, none of which the rest of the PR shows.
 
-Renovate also moves bomify's own version across the workflows, as one
-"bomify" update.
-
-Until a bomify release includes the preset's three-argument form
-([platform-tooling/bomify#148](https://github.com/platform-tooling/bomify/pull/148)),
-`renovate.json` pins the preset to that pull request's commit rather than
-to a release.
+Renovate also moves bomify itself, as one "bomify" update: the images
+the workflows run, and the preset's release in `renovate.json`.
 
 ## Workflows
 
@@ -74,6 +69,6 @@ Recompose a package with bomify's image, from the repository root:
 
 ```sh
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work \
-  ghcr.io/platform-tooling/bomify:1.1.0 \
+  ghcr.io/platform-tooling/bomify:1.2.0 \
   sbom compose packages/gitlab/bomify.yaml -o packages/gitlab/gitlab.cdx.json
 ```

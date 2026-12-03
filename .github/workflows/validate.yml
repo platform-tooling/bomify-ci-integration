@@ -11,7 +11,7 @@ permissions:
 
 env:
   # renovate: datasource=docker depName=ghcr.io/platform-tooling/bomify
-  BOMIFY_VERSION: 1.1.0
+  BOMIFY_VERSION: 1.2.0
 
 jobs:
   # Each package's committed SBOM must be what its composition composes
