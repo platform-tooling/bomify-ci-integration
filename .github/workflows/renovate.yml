@@ -28,7 +28,7 @@ jobs:
       # Renovate from bomify's image, which has bomify and its plugins for
       # the preset's `bomify sbom compose`.
       - name: Renovate
-        uses: renovatebot/github-action@v48.0.1
+        uses: renovatebot/github-action@v48.0.2
         with:
           renovate-image: ghcr.io/platform-tooling/bomify/renovate
           renovate-version: ${{ env.BOMIFY_VERSION }}
